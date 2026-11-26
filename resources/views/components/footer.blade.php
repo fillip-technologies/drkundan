@@ -157,7 +157,7 @@
 {{-- DocSarthi appointment widget: opens when any .book_appointment button is clicked. --}}
 <script src="https://docsarthi.com/widget/widget.js"></script>
 <script>
-    const docSarthiInstance = DocSarthi({
+    const docSarthiInstance = window.DocSarthi ? DocSarthi({
         themeColor: 'blue',
         apiKey: 'DSK_X8ODZJF3TLDBPVI',
         onSuccess: function (res) {
@@ -166,10 +166,11 @@
         onFailure: function (res) {
             console.log(res);
         }
-    });
+    }) : null;
 
     document.addEventListener('click', (event) => {
-        if (event.target.closest('.book_appointment')) {
+        if (docSarthiInstance && event.target.closest('.book_appointment')) {
+            event.preventDefault();
             docSarthiInstance.show();
         }
     });

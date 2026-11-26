@@ -22,11 +22,11 @@
                     class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 border border-white/20 font-semibold transition hover:bg-white/15">
                     <i class="fa-solid fa-phone text-sm"></i> {{ $site->phoneDisplay() }}
                 </x-cta.call-clinic>
-                <x-cta.book-appointment variant="none"
-                    class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold bg-white shadow-lg transition hover:-translate-y-0.5"
+                <button type="button"
+                    class="book_appointment inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold bg-white shadow-lg transition hover:-translate-y-0.5"
                     style="color: var(--color-primary);">
                     {{ $site->bookingLabel() }} <i class="fa-solid fa-arrow-right text-sm"></i>
-                </x-cta.book-appointment>
+                </button>
             </div>
         </div>
     </div>
@@ -153,3 +153,24 @@
     </div>
 
 </footer>
+
+{{-- DocSarthi appointment widget: opens when any .book_appointment button is clicked. --}}
+<script src="https://docsarthi.com/widget/widget.js"></script>
+<script>
+    const docSarthiInstance = DocSarthi({
+        themeColor: 'blue',
+        apiKey: 'DSK_X8ODZJF3TLDBPVI',
+        onSuccess: function (res) {
+            console.log(res);
+        },
+        onFailure: function (res) {
+            console.log(res);
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (event.target.closest('.book_appointment')) {
+            docSarthiInstance.show();
+        }
+    });
+</script>

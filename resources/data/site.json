@@ -12,7 +12,7 @@
     "email": "kundankumar911@gmail.com",
     "booking": {
         "label": "Book Appointment",
-        "url": "https://docsarthi.com/"
+        "url": "https://docsarthi.com/widget/booking?api_key=DSK_X8ODZJF3TLDBPVI&themeColor=6d28d9"
     },
     "features": {
         "testimonials": false

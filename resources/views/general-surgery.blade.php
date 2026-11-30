@@ -63,8 +63,8 @@
 
             {{-- CTA buttons --}}
             <div class="flex flex-wrap gap-4">
-                <a href="{{ $site->bookingUrl() }}"
-                    class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-white font-bold text-base shadow-2xl transition-all hover:-translate-y-1"
+                <a href="javascript:void(0);"
+                    class="book_appointment inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl text-white font-bold text-base shadow-2xl transition-all hover:-translate-y-1"
                     style="background: var(--color-primary);">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -288,8 +288,8 @@
             Expert surgical care with the highest safety standards. Book your appointment with Dr. Kundan Kumar and get the right treatment plan.
         </p>
         <div class="flex flex-wrap gap-4 justify-center">
-            <a href="{{ $site->bookingUrl() }}"
-                class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base shadow-xl transition hover:-translate-y-1"
+            <a href="javascript:void(0);"
+                class="book_appointment inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base shadow-xl transition hover:-translate-y-1"
                 style="background: white; color: var(--color-primary);">
                 📅 Book Appointment
             </a>

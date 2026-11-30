@@ -137,8 +137,8 @@
 
             <!-- CTA -->
             <div class="flex flex-wrap gap-4 pt-2">
-                <a href="{{ $site->bookingUrl() }}"
-                    class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
+                <a href="javascript:void(0);"
+                    class="book_appointment inline-flex items-center gap-2 px-6 py-3 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
                     style="background: var(--color-primary);">
                     Book Consultation
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

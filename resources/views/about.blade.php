@@ -140,8 +140,8 @@
                 </div>
 
                 <div class="flex flex-wrap gap-4">
-                    <a href="{{ $site->bookingUrl() }}"
-                        class="px-6 py-3 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
+                    <a href="javascript:void(0);"
+                        class="book_appointment px-6 py-3 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
                         style="background: var(--gradient-brand);">
                         Book Appointment
                     </a>

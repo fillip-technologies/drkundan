@@ -78,7 +78,7 @@ $menus = $navigation->menus();
             </a>
 
             <!-- Desktop Navigation -->
-            <nav aria-label="Main" class="hidden xl:flex flex-1 min-w-0 justify-center" x-ref="desktopNav"
+            <nav aria-label="Main" class="hidden lg:flex flex-1 min-w-0 justify-center" x-ref="desktopNav"
                 :class="{ 'is-switching': switching }">
                 <ul class="flex items-center gap-0.5 text-[13.5px] font-semibold">
                     @foreach ($mainLinks as $link)
@@ -187,10 +187,10 @@ $menus = $navigation->menus();
             </nav>
 
             <!-- Appointment -->
-            <x-cta.book-appointment size="sm" class="!hidden xl:!inline-flex shrink-0 pl-5 pr-4" />
+            <x-cta.book-appointment size="sm" class="!hidden lg:!inline-flex shrink-0 pl-5 pr-4" />
 
             <!-- Mobile Actions -->
-            <div class="flex xl:hidden items-center gap-2">
+            <div class="flex lg:hidden items-center gap-2">
                 <x-cta.book-appointment size="sm" :icon="false" class="!px-3.5 sm:!px-4 !text-[13px] sm:!text-sm" />
                 <button type="button" x-ref="mobileToggle" @click="mobileOpen = !mobileOpen"
                     class="w-11 h-11 rounded-xl flex items-center justify-center bg-brand-50"
@@ -213,7 +213,7 @@ $menus = $navigation->menus();
 
     <!-- Mobile Menu -->
     <div id="mobile-menu" x-show="mobileOpen" x-transition.opacity.duration.150ms
-        class="xl:hidden mt-3 flex flex-col overflow-hidden backdrop-blur-xl bg-white/95 border border-white/60 shadow-xl rounded-2xl"
+        class="lg:hidden mt-3 flex flex-col overflow-hidden backdrop-blur-xl bg-white/95 border border-white/60 shadow-xl rounded-2xl"
         style="display: none; max-height: calc(100vh - 6.5rem); max-height: calc(100dvh - 6.5rem);">
 
         <nav aria-label="Main" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3">
@@ -316,7 +316,7 @@ $menus = $navigation->menus();
 
             init() {
                 this.$watch('mobileOpen', (open) => document.documentElement.classList.toggle('overflow-hidden', open));
-                window.matchMedia('(min-width: 1280px)').addEventListener('change', () => this.closeAll());
+                window.matchMedia('(min-width: 1024px)').addEventListener('change', () => this.closeAll());
                 window.addEventListener('pageshow', (event) => event.persisted && this.closeAll());
             },
 

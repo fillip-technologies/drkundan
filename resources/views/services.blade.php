@@ -23,8 +23,8 @@
             Comprehensive brain, spine, and nerve care — delivered with precision, compassion, and the most advanced surgical techniques available in Bihar.
         </p>
         <div class="flex flex-wrap justify-center gap-3 mt-8">
-            <a href="{{ $site->bookingUrl() }}"
-                class="px-6 py-3 rounded-xl font-semibold text-sm transition hover:-translate-y-0.5 shadow-lg"
+            <a href="javascript:void(0);"
+                class="book_appointment px-6 py-3 rounded-xl font-semibold text-sm transition hover:-translate-y-0.5 shadow-lg"
                 style="background: white; color: var(--color-primary);">
                 Book Appointment →
             </a>
@@ -72,7 +72,7 @@
                         </li>
                         @endforeach
                     </ul>
-                    <a href="{{ $site->bookingUrl() }}" class="inline-flex items-center gap-2 text-sm font-bold text-brand-600 group-hover:text-brand-700 transition w-max">
+                    <a href="javascript:void(0);" class="book_appointment inline-flex items-center gap-2 text-sm font-bold text-brand-600 group-hover:text-brand-700 transition w-max">
                         Book Consultation <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </a>
                 </div>
@@ -100,7 +100,7 @@
                         </li>
                         @endforeach
                     </ul>
-                    <a href="{{ $site->bookingUrl() }}" class="inline-flex items-center gap-2 text-sm font-bold text-amber-500 group-hover:text-amber-600 transition w-max">
+                    <a href="javascript:void(0);" class="book_appointment inline-flex items-center gap-2 text-sm font-bold text-amber-500 group-hover:text-amber-600 transition w-max">
                         Book Consultation <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </a>
                 </div>
@@ -185,7 +185,7 @@
                     </div>
                 </div>
                 <p class="text-brand-50 text-sm leading-relaxed mb-8 relative z-10 flex-1">Comprehensive outpatient consultations covering the full spectrum of neurological conditions including headaches, vertigo, and nerve pain.</p>
-                <a href="{{ $site->bookingUrl() }}" class="inline-flex items-center justify-center w-full py-3 rounded-xl bg-white text-brand-800 font-bold hover:bg-brand-50 transition shadow-lg relative z-10">
+                <a href="javascript:void(0);" class="book_appointment inline-flex items-center justify-center w-full py-3 rounded-xl bg-white text-brand-800 font-bold hover:bg-brand-50 transition shadow-lg relative z-10">
                     Book OPD Appointment
                 </a>
             </div>
@@ -256,8 +256,8 @@
             If you or a loved one is suffering from a neurological condition, don't wait. Early diagnosis and expert intervention leads to better outcomes.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
-            <a href="{{ $site->bookingUrl() }}"
-                class="px-8 py-3.5 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
+            <a href="javascript:void(0);"
+                class="book_appointment px-8 py-3.5 rounded-xl text-white font-semibold shadow-lg transition hover:-translate-y-0.5"
                 style="background: var(--gradient-brand);">
                 Book Appointment
             </a>

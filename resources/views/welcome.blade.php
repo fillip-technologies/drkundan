@@ -54,8 +54,8 @@
                 <div class="flex flex-wrap gap-4 pt-1">
 
                     <!-- Book Appointment -->
-                    <a href="{{ $site->bookingUrl() }}"
-                        class="group inline-flex items-center gap-2 px-7 py-4 text-base font-semibold rounded-2xl bg-white shadow-xl shadow-black/20 transition hover:-translate-y-0.5"
+                    <a href="javascript:void(0);"
+                        class="book_appointment group inline-flex items-center gap-2 px-7 py-4 text-base font-semibold rounded-2xl bg-white shadow-xl shadow-black/20 transition hover:-translate-y-0.5"
                         style="color: var(--color-primary);">
                         Book Appointment
                         <i class="fa-solid fa-arrow-right text-sm transition group-hover:translate-x-1"></i>

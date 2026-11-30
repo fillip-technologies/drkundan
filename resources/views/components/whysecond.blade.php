@@ -111,8 +111,8 @@
                     </a>
 
                     <!-- Online Booking -->
-                    <a href="{{ $site->bookingUrl() }}"
-                        class="group flex items-center gap-4 px-6 py-5 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                    <a href="javascript:void(0);"
+                        class="book_appointment group flex items-center gap-4 px-6 py-5 rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                         style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);">
                         <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                             style="background: rgba(var(--secondary-rgb),0.15);">

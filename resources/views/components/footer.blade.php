@@ -156,22 +156,82 @@
 
 {{-- DocSarthi appointment widget: opens when any .book_appointment button is clicked. --}}
 <script src="https://docsarthi.com/widget/widget.js"></script>
-<script>
-    const docSarthiInstance = window.DocSarthi ? DocSarthi({
-        themeColor: 'blue',
-        apiKey: 'DSK_X8ODZJF3TLDBPVI',
-        onSuccess: function (res) {
-            console.log(res);
-        },
-        onFailure: function (res) {
-            console.log(res);
-        }
-    }) : null;
 
-    document.addEventListener('click', (event) => {
-        if (docSarthiInstance && event.target.closest('.book_appointment')) {
-            event.preventDefault();
-            docSarthiInstance.show();
+<script id="docsarthi-widget-js-after">
+(function() {
+    let docSarthiInstance = null;
+
+    function getDocSarthiInstance() {
+        if (!docSarthiInstance && typeof DocSarthi === 'function') {
+            try {
+                docSarthiInstance = DocSarthi({
+                    themeColor: '0b479f',
+                    apiKey: 'DSK_X8ODZJF3TLDBPVI',
+                    targetClass: 'book_appointment',
+                    dsid: null,
+                    onSuccess: function(res) { console.log('DocSarthi Success:', res); },
+                    onFailure: function(res) { console.log('DocSarthi Failure:', res); }
+                });
+            } catch (err) {
+                console.error('Failed to initialize DocSarthi:', err);
+            }
+        }
+        return docSarthiInstance;
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', getDocSarthiInstance);
+    } else {
+        getDocSarthiInstance();
+    }
+
+    // 1) AUTO OPEN IF ?ds-direct=XX
+    const urlParams = new URLSearchParams(window.location.search);
+    const directDsid = urlParams.get('ds-direct');
+
+    if (directDsid) {
+        const checkAndOpen = (retries = 20) => {
+            const instance = getDocSarthiInstance();
+            if (instance) {
+                instance.settings.dsid = directDsid;
+                instance.show();
+            } else if (retries > 0) {
+                setTimeout(() => checkAndOpen(retries - 1), 150);
+            }
+        };
+        checkAndOpen();
+    }
+
+    // 2) OPEN ON BUTTON / LINK CLICK
+    document.addEventListener('click', function(event) {
+        const btn = event.target.closest('.book_appointment, [data-docsarthi], a[href*="docsarthi.com"]');
+        if (!btn) return;
+
+        // Prevent standard page navigation away to external URL
+        event.preventDefault();
+
+        const dsid = btn.getAttribute('data-dsid');
+        const instance = getDocSarthiInstance();
+
+        if (instance) {
+            instance.settings.dsid = dsid || null;
+            instance.show();
+        } else {
+            // Fallback if widget script is blocked or still loading
+            const fallbackUrl = 'https://docsarthi.com/widget/booking?api_key=DSK_X8ODZJF3TLDBPVI&themeColor=6d28d9' +
+                (dsid ? '&dsid=' + encodeURIComponent(dsid) : '');
+            window.open(fallbackUrl, '_blank');
         }
     });
+
+    // 3) CLOSE ON ESCAPE KEY
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            const container = document.querySelector('.docsarthi-container');
+            if (container) {
+                container.remove();
+            }
+        }
+    });
+})();
 </script>

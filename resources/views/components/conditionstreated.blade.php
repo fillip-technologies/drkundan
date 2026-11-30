@@ -82,8 +82,8 @@
                     clinical assessment and guidance about suitable next steps.
                 </p>
             </div>
-            <a href="{{ $site->bookingUrl() }}"
-                class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-white font-semibold shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5"
+            <a href="javascript:void(0);"
+                class="book_appointment shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-white font-semibold shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5"
                 style="background: var(--gradient-brand);">
                 Consult Now <i class="fa-solid fa-arrow-right text-sm"></i>
             </a>
